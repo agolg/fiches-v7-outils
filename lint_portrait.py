@@ -182,7 +182,9 @@ REMPLISSAGE = re.compile(
     r"\bnon (documentee?|renseignee?|communiquee?)s?\b|"
     r"\bpas (publiquement |officiellement )?(documentee?|renseignee?|identifiee?)s?\b|"
     r"\bsources? (publiques? )?(consultee?|disponible|accessible)s?\b|"
-    r"\baucune (information|donnee|source|precision) (publique|disponible|fiable|documentee)")
+    r"\baucune (information|donnee|source|precision) (publique|disponible|fiable|documentee)|"
+    r"\baucune? ([a-z'-]+ ){0,5}(documentee?|attestee?|recensee?|repertoriee?|identifiee?|renseignee?)s?\b|"
+    r"\bsans objet\b|(?<![\w/])n/a(?![\w/])")
 
 
 def check_remplissage(txt, champ, r):
