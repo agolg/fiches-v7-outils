@@ -175,6 +175,22 @@ STOP_OBJET = {"dans", "pour", "avec", "sans", "sous", "vers", "chez", "entre",
               "leur", "leurs", "elle", "elles", "propos", "sujet", "cette",
               "celui", "celle", "comme", "apres", "avant", "depuis"}
 
+# Remplissage : phrases du texte publie qui disent qu'une information manque.
+# Comparaison sur texte devance. La phrase imposee sur la cause du deces
+# ("n'a pas ete rendue publique par la famille") n'est pas visee.
+REMPLISSAGE = re.compile(
+    r"\bnon (documentee?|renseignee?|communiquee?)s?\b|"
+    r"\bpas (publiquement |officiellement )?(documentee?|renseignee?|identifiee?)s?\b|"
+    r"\bsources? (publiques? )?(consultee?|disponible|accessible)s?\b|"
+    r"\baucune (information|donnee|source|precision) (publique|disponible|fiable|documentee)")
+
+
+def check_remplissage(txt, champ, r):
+    m = REMPLISSAGE.search(devance(re.sub(r"<[^>]+>", " ", txt)))
+    if m:
+        r.err(champ, f"remplissage : « {m.group(0)} » - supprimer la phrase, "
+                     "l'information manquante va dans faits_non_trouves")
+
 # Decompte de caracteres glisse dans une meta : "(58 car.)", "62 caractères",
 # "[150 signes]", "(61)" en fin de valeur...
 DECOMPTE_META = re.compile(
@@ -252,6 +268,7 @@ def check_html_commun(html, r, fiction=False):
             r.err("html", f"euphemisme sur le deces : « {e} »")
 
     check_accents(re.sub(r"<[^>]+>", " ", html), "html", r)
+    check_remplissage(html, "html", r)
 
     # decoupage par section
     bouts = re.split(r"<h3>\s*(.*?)\s*</h3>", html)
@@ -338,7 +355,7 @@ def check_html_fiction(html, r):
     check_anecdotes(blocs, r, mini=3)
 
     if "Points clés" in blocs:
-        for a in POINTS_CLES_FICTION:
+        for a in POINTS_CLES_FICTION[:1]:
             if a not in blocs["Points clés"]:
                 r.err("Points clés", f"ligne manquante ou mal formee : « {a} »")
 
@@ -379,16 +396,18 @@ def check_html(html, r, decede):
                 r.err("structure", f"sujet vivant : section {s} ne doit pas figurer")
 
     # volumes
+    # (paragraphes min, paragraphes max, mots min, mots max) par paragraphe.
+    # Vie personnelle : aucun minimum, une vie privee peu connue reste courte.
     cibles = {
-        "Parcours": (2, 130, 170),
-        "Vie personnelle et engagements": (2, 90, 110),
+        "Parcours": (2, 2, 130, 170),
+        "Vie personnelle et engagements": (1, 2, 1, 110),
     }
-    for nom, (nb_p, lo, hi) in cibles.items():
+    for nom, (pmin, pmax, lo, hi) in cibles.items():
         if nom not in blocs:
             continue
         paras = re.findall(r"<p>(.*?)</p>", blocs[nom], re.S)
-        if len(paras) != nb_p:
-            r.err(nom, f"{len(paras)} paragraphes (attendu {nb_p})")
+        if not pmin <= len(paras) <= pmax:
+            r.err(nom, f"{len(paras)} paragraphes (attendu {pmin}-{pmax})")
         for i, p in enumerate(paras, 1):
             n = len(mots(p))
             if not lo <= n <= hi:
@@ -416,8 +435,8 @@ def check_html(html, r, decede):
 
     # points cles
     if "Points clés" in blocs:
-        attendues = ["- Métier(s) :", "- Résidence principale :",
-                     "- Relations de couple :", "- Enfants :", "- Distinctions :"]
+        # les autres lignes sont omises quand l'information manque
+        attendues = ["- Métier(s) :"]
         for a in attendues:
             if a not in blocs["Points clés"]:
                 r.err("Points clés", f"ligne manquante ou mal formee : « {a} »")
@@ -541,6 +560,7 @@ def check_qa(d, r):
             if similaires(cle, v) > 0.85:
                 r.err(f"qa[{i}]", "question quasi identique a une autre")
         vus.append(cle)
+        check_remplissage(a, f"qa[{i}]", r)
         check_accents(q + " " + a, f"qa[{i}]", r)
         check_ponctuation(q + " " + a, f"qa[{i}]", r)
 

@@ -76,6 +76,8 @@ INTERDITS :
 - Caractères typographiques : quadratin, demi-cadratin, guillemets courbes, points de suspension Unicode. Ponctuation de clavier uniquement. Exception : guillemets français dans les citations du JSON.
 - Référence visible, lien, ligne "Portrait mis à jour le", JSON-LD.
 
+REMPLISSAGE INTERDIT. Le texte publié (html et réponses Q/R) ne dit jamais qu'une information manque : pas de "non documenté", "pas documenté", "pas identifié", "dans les sources consultées", "aucune information disponible". La phrase est supprimée, la section raccourcie, et le manque est porté dans `faits_non_trouves`, qui n'est pas publié. Seule exception : la phrase sur la cause du décès prévue en section 5.
+
 BALISES autorisées : h3, p, br, strong, em. Tout le reste est interdit (h1, h2, h4 à h6, ul, ol, li, div, span, table, a).
 - strong : nom du sujet dans l'accroche, et années des Repères. Nulle part ailleurs.
 - em : titres d'oeuvres réels uniquement. Jamais un rappel de règle.
@@ -94,7 +96,7 @@ Ordre strict. Aucune fusion, aucun déplacement, aucune section supplémentaire.
 2. Parcours : h3, 2 p de 130-170 mots
 3. Controverse : conditionnel, h3, 1 p
 4. Repères chronologiques : h3, 10-15 lignes
-5. Vie personnelle et engagements : h3, 2 p de 90-110 mots
+5. Vie personnelle et engagements : h3, 1 ou 2 p de 110 mots au plus, aucun minimum
 6. Contexte du décès : si décédé, h3, 80-120 mots
 7. Lieux de mémoire : si décédé, h3, 50-70 mots
 8. Anecdotes : h3, 4-6, 30-45 mots chacune
@@ -114,7 +116,7 @@ CONTEXTE DU DÉCÈS : cause exacte, ou littéralement "La cause précise du déc
 
 ANECDOTES : [import] un `<p>` par anecdote, au format `<p>1 - texte</p>`, `<p>2 - texte</p>`, chiffres et tiret ordinaire.
 
-POINTS CLÉS : format exact, cinq lignes :
+POINTS CLÉS : format exact, cinq lignes au plus, dans cet ordre. Métier(s) est obligatoire ; toute autre ligne sans information attestée est omise.
 - Métier(s) : ...<br>
 - Résidence principale : ...<br>
 - Relations de couple : ...<br>

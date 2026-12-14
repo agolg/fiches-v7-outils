@@ -29,14 +29,14 @@ if FICTION:
     REP = "Repères"; NREP = (8, 15)
     TOT = {"Naissance du personnage":(100,180,[1,2]), "Spécificité du personnage":(90,150,[1,2]), "Évolution":(130,260,[1,2]), "Adaptations":(80,180,[1,2]), "Symbolique":(60,120,[1])}
     RULES = {}
-    PK = ["- Créateur :","- Interprètes :","- Doublage de voix :","- Première apparition :","- Alias ou surnoms :","- Genre ou espèce :"]
+    PK = ["- Créateur :"]
 else:
     EXP = ["Parcours","Controverse","Repères chronologiques","Vie personnelle et engagements","Contexte du décès","Lieux de mémoire","Anecdotes","Points clés"]
     REQ = ["Parcours","Repères chronologiques","Vie personnelle et engagements","Anecdotes","Points clés"]
     REP = "Repères chronologiques"; NREP = (10, 15)
     TOT = {}
-    RULES = {"Parcours":(130,170,[2]), "Vie personnelle et engagements":(90,110,[2]), "Contexte du décès":(80,120,[1]), "Lieux de mémoire":(50,70,[1])}
-    PK = ["- Métier(s) :","- Résidence principale :","- Relations de couple :","- Enfants :","- Distinctions :"]
+    RULES = {"Parcours":(130,170,[2]), "Vie personnelle et engagements":(1,110,[1,2]), "Contexte du décès":(80,120,[1]), "Lieux de mémoire":(50,70,[1])}
+    PK = ["- Métier(s) :"]
 for n in names:
     if n not in EXP: errs.append(f"Section interdite/inconnue: {n}")
 for n in REQ:

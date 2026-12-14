@@ -53,7 +53,7 @@ Quand plusieurs canons divergent (reboot, adaptation), le canon d'origine fait f
 6. Adaptations : si existantes, h3, 1-2 p, 80-180 mots
 7. Symbolique : si documentée, h3, 1 p, 60-120 mots
 8. Anecdotes : h3, 3-6, 30-45 mots chacune
-9. Points clés : h3, format fixe, six lignes
+9. Points clés : h3, format fixe, six lignes au plus
 
 Titres h3 exacts, accents compris. Sections de portrait réel interdites (Parcours, Vie personnelle et engagements, Contexte du décès, Lieux de mémoire, Controverse) : une controverse documentée va dans Symbolique ou dans une anecdote.
 
@@ -73,7 +73,7 @@ SYMBOLIQUE : ce que le personnage représente pour son créateur, son époque, s
 
 ANECDOTES : `<p>1 - ...<br>2 - ...<br>3 - ...</p>`, chiffres et tiret ordinaire. Mélanger : une anecdote de production, une référence culturelle ou réplique connue, une réception, controverse ou fait réel. Chaque anecdote porte au moins un ancrage vérifiable (nombre, date, nom propre ou lieu).
 
-POINTS CLÉS : format exact, six lignes, toujours présentes :
+POINTS CLÉS : format exact, six lignes au plus, dans cet ordre. Créateur est obligatoire ; toute autre ligne sans information attestée est omise, jamais remplie par « non documenté » :
 - Créateur : ...<br>
 - Interprètes : ... (noms et années, ou « Sans objet »)<br>
 - Doublage de voix : ... (VF et VO, noms et années, ou « Sans objet »)<br>
